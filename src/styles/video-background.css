@@ -1,0 +1,184 @@
+/* Video Background Animations */
+
+/* Slideshow Animation */
+@keyframes slideshow {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Parallax Animation */
+@keyframes parallax-move {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* Zoom Animation */
+@keyframes zoom-effect {
+  0% { transform: scale(1.2); opacity: 0; }
+  20% { transform: scale(1); opacity: 1; }
+  80% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+
+/* Fade Animation */
+@keyframes fade-crossfade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Ken Burns Effect */
+@keyframes ken-burns {
+  0% { transform: scale(1) translate(0, 0); }
+  25% { transform: scale(1.1) translate(-5%, -5%); }
+  50% { transform: scale(1.2) translate(-10%, 0); }
+  75% { transform: scale(1.1) translate(-5%, 5%); }
+  100% { transform: scale(1) translate(0, 0); }
+}
+
+/* Pulse Effect for Overlay */
+@keyframes pulse-overlay {
+  0%, 100% { background: rgba(0, 0, 0, 0.2); }
+  50% { background: rgba(0, 0, 0, 0.3); }
+}
+
+/* Floating Elements Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* Video Background Classes */
+.video-background {
+  position: relative;
+  overflow: hidden;
+}
+
+.video-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(47, 191, 113, 0.05), rgba(255, 77, 79, 0.05));
+  animation: pulse-overlay 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+.video-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.video-slide.slideshow {
+  animation: slideshow 6s ease-in-out infinite;
+}
+
+.video-slide.parallax {
+  animation: parallax-move 12s ease-in-out infinite;
+}
+
+.video-slide.zoom {
+  animation: zoom-effect 6s ease-in-out infinite;
+}
+
+.video-slide.ken-burns {
+  animation: ken-burns 20s ease-in-out infinite;
+}
+
+.video-slide.fade {
+  animation: fade-crossfade 6s ease-in-out infinite;
+}
+
+/* Multiple Layer Parallax */
+.parallax-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.parallax-layer.layer-1 {
+  animation: parallax-move 15s ease-in-out infinite;
+  z-index: 1;
+}
+
+.parallax-layer.layer-2 {
+  animation: parallax-move 20s ease-in-out infinite reverse;
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.parallax-layer.layer-3 {
+  animation: parallax-move 25s ease-in-out infinite;
+  z-index: 3;
+  opacity: 0.5;
+}
+
+/* Interactive Hover Effect */
+.video-background:hover .video-slide {
+  animation-duration: 3s;
+}
+
+.video-background:hover .parallax-layer {
+  animation-duration: 8s;
+}
+
+/* Loading Animation */
+.video-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #2FBF71;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 10;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Responsive Video Background */
+@media (max-width: 768px) {
+  .video-slide {
+    background-position: center center;
+  }
+  
+  .parallax-layer {
+    animation-duration: 20s;
+  }
+}
+
+/* Performance Optimization */
+.video-background {
+  will-change: transform, opacity;
+}
+
+.video-slide {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
