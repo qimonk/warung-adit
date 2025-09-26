@@ -96,6 +96,39 @@ npm start
 npm run lint
 ```
 
+## 🔄 Update Terbaru: Animasi 3D Warung Adit
+
+### 🎨 Perubahan Terkini
+Project telah di-update dengan fitur animasi terbaru:
+
+1. **Promo Text Animation**
+   - Mengganti walking child animation dengan teks promo bergerak
+   - Teks: "PROMO", "DISKON!", "Harga Terbaik!"
+   - Warna merah dan kuning dengan efek 3D
+   - Animasi bergerak dari kanan ke kiri di bagian bawah layar
+
+2. **Judul Warung Adit 3D**
+   - Warna kuning cerah (#FFD700) dengan efek bayangan 3D
+   - Setiap huruf memiliki animasi rotasi dan lompat independen
+   - Efek perspective 3D dengan transformasi depth
+   - Timing animasi yang bervariasi untuk setiap huruf
+
+3. **Teknologi Animasi**
+   - Menggunakan Framer Motion untuk animasi yang smooth
+   - CSS 3D transforms untuk efek perspective
+   - Hardware acceleration untuk performa optimal
+
+### 📝 Commit Message untuk Update
+```bash
+git add .
+git commit -m "feat: Add 3D animations and promo text to Warung Adit homepage
+
+- Replace walking child with animated promo text
+- Add yellow 3D styling to Warung Adit title
+- Implement 3D rotation jump animation for each letter
+- Enhance user experience with modern animations"
+```
+
 ## 🚀 Deploy ke Netlify
 
 ### Metode 1: Netlify CLI (Rekomendasi)
@@ -120,16 +153,82 @@ npm run build
 netlify deploy --prod
 ```
 
-### Metode 2: GitHub Integration
+### Metode 2: GitHub Integration (Cara Aman)
 
-1. **Push ke GitHub**
+**⚠️ PENTING: Jangan pernah share kredensial GitHub di chat atau tempat publik!**
+
+#### Opsi A: Menggunakan GitHub Desktop (Rekomendasi untuk pemula)
+1. Download dan install [GitHub Desktop](https://desktop.github.com/)
+2. Login ke akun GitHub Anda
+3. File > Add Local Repository > Pilih folder project ini
+4. Commit changes dengan pesan yang deskriptif
+5. Push ke GitHub
+
+#### Opsi B: Menggunakan GitHub CLI (gh)
+1. Install GitHub CLI:
 ```bash
+# Ubuntu/Debian
+sudo apt install gh
+
+# macOS
+brew install gh
+
+# Windows (dengan Winget)
+winget install --id GitHub.cli
+```
+
+2. Login ke GitHub:
+```bash
+gh auth login
+```
+
+3. Buat repository baru:
+```bash
+gh repo create warung-adit --public --source=. --remote=origin --push
+```
+
+#### Opsi C: Manual dengan HTTPS (Tanpa menyimpan kredensial)
+```bash
+# Buat repository baru di GitHub.com terlebih dahulu
+
+# Initialize git
 git init
 git add .
-git commit -m "Initial commit: Warung Adit e-commerce"
-git branch -M main
-git remote add origin https://github.com/qimonk/warung-adit.git
-git push -u origin main
+git commit -m "Initial commit: Warung Adit e-commerce dengan animasi 3D"
+
+# Tambahkan remote (ganti USERNAME dengan username GitHub Anda)
+git remote add origin https://github.com/USERNAME/warung-adit.git
+
+# Push ke GitHub (akan diminta username dan password/token)
+git push -u origin master
+```
+
+#### Opsi D: Menggunakan SSH Key (Cara paling aman)
+1. Generate SSH key (jika belum ada):
+```bash
+ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+
+2. Add SSH key ke ssh-agent:
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+3. Copy public key dan tambahkan ke GitHub:
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+4. Test connection:
+```bash
+ssh -T git@github.com
+```
+
+5. Push dengan SSH:
+```bash
+git remote set-url origin git@github.com:USERNAME/warung-adit.git
+git push -u origin master
 ```
 
 2. **Setup di Netlify Dashboard**
@@ -140,6 +239,7 @@ git push -u origin main
      - Build command: `npm run build`
      - Publish directory: `.next`
    - Klik "Deploy site"
+```
 
 ### Environment Variables (Opsional)
 Jika menggunakan fitur backend, tambahkan environment variables di Netlify:
